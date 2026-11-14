@@ -7,7 +7,7 @@ Helsinki-based full-stack developer. I build and operate the **Arkalon ecosystem
 
 **Currently building:** Arkalon Labs, the next application in the ecosystem. RPS League and Arkalon Daily remain live in production, with future fixes, improvements, events, and features planned for later releases.
 
-Eligible for Helsinki-lisä + Youth Recruitment Subsidy (up to 1,500 EUR/month, 18 months) for Finnish employers.
+Eligible for Helsinki-lisä (covering 50% of employer hiring costs, up to 1,500 EUR/month for up to 12 months) for Finnish employers.
 
 [alex.degerman.dev@gmail.com](mailto:alex.degerman.dev@gmail.com) | [LinkedIn](https://www.linkedin.com/in/alex-degerman) | Helsinki, Finland
 
