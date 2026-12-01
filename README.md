@@ -1,11 +1,11 @@
 ### Hi, I'm Alex Degerman
 
 **Junior Full-Stack Developer. React, Next.js, TypeScript, Node.js, PostgreSQL**
-Helsinki-based full-stack developer. I build and operate the **Arkalon ecosystem**, a multi-app platform connected through a custom identity API, with multiple live production services running on self-managed infrastructure.
+Helsinki-based full-stack developer. I am the sole creator and architect of the **Arkalon ecosystem**, a multi-app platform where every application connects through a custom identity API, with four live production services running on self-managed infrastructure. I work AI-first: I design each system and direct LLMs that generate the code, then audit, test, deploy, and operate the result myself. The code is LLM generated.
 
-**Live now:** [Arkalon Network](https://network.rpsleague.fi) (identity hub and API), [RPS League](https://rpsleague.fi) (real-time prediction platform, 17,000+ matches daily), and [Arkalon Daily](https://daily.rpsleague.fi) (daily puzzle platform, five categories).
+**Live now:** [Arkalon Network](https://network.rpsleague.fi) (identity hub and API), [RPS League](https://rpsleague.fi) (real-time prediction platform, 17,000+ matches daily), [Arkalon Daily](https://daily.rpsleague.fi) (daily puzzle platform, five categories), and [Arkalon Laboratories](https://labs.rpsleague.fi) (sci-fi idle simulator).
 
-**Currently building:** Arkalon Labs, the next application in the ecosystem. RPS League and Arkalon Daily remain live in production, with future fixes, improvements, events, and features planned for later releases.
+**Currently building:** new applications in the ecosystem. RPS League, Arkalon Daily, and Arkalon Laboratories remain live in production, with future fixes, improvements, and features planned for later releases.
 
 Eligible for Helsinki-lisä (covering 50% of employer hiring costs, up to 1,500 EUR/month for up to 12 months) for Finnish employers.
 
@@ -13,17 +13,20 @@ Eligible for Helsinki-lisä (covering 50% of employer hiring costs, up to 1,500 
 
 ---
 
-## Featured Projects
+## Arkalon Ecosystem
 
-### [Arkalon Network](https://github.com/AlexDegerman/arkalon-network): central ecosystem hub and identity platform
+One identity platform, with every application built on top of it and running on the same self-hosted infrastructure.
 
-Sole architect and developer of the foundational identity and API platform connecting the wider Arkalon universe. Acts as the anchor for all current and upcoming applications, synchronizing user identities, shared services, and session state across the ecosystem.
+### [Arkalon Network](https://github.com/AlexDegerman/arkalon-network): central identity platform and API hub
 
-- **Zero-Friction SSO**: Local-first account system with instant on-arrival provisioning, deterministic 3-word nicknames, and dual-cookie root domain authentication (`.rpsleague.fi`).
-- **Internal Identity APIs**: Secret-protected REST endpoints for identity provisioning and nickname rerolling consumed by all satellite applications, keeping the Network as the single source of truth.
-- **AI Arkalon (RAG Engine)**: In-universe analytical oracle featuring sub-2ms hybrid semantic/keyword retrieval, multi-model Gemini fallback pipeline, and strict conversational lifecycle constraints.
-- **Feedback and Moderation**: Centralized feedback system routing reports to Discord webhooks with app-aware categorization across 16+ applications, screenshot uploads, and admin moderation tools.
-- **Production Security**: HMAC-SHA256 signed session tokens, constant-time verification, layered rate limiting, and ephemeral IP handling with zero PII storage.
+Sole architect and operator of the identity, AI, and infrastructure layer behind every Arkalon application, providing shared services and session state across the ecosystem.
+
+- **Zero-Friction SSO**: Instant on-arrival account provisioning, deterministic 3-word nicknames, and dual-cookie root domain authentication (`.rpsleague.fi`) with HMAC-SHA256 signed sessions and constant-time verification.
+- **Internal Identity APIs**: Secret-protected REST endpoints for identity provisioning and nickname rerolling consumed by every satellite app, keeping the Network as the single source of truth. Included a zero-downtime migration of 1,500+ legacy RPS League players to the unified identity.
+- **AI Arkalon (RAG Engine)**: In-universe assistant with an indexed in-memory knowledge store, sub-2ms hybrid semantic and keyword retrieval, multi-model Gemini fallback, and a 3-turn consultation limit.
+- **Feedback and Moderation**: Centralized feedback pipeline routing app-aware reports to Discord, with screenshot uploads and database-backed admin ban controls.
+- **Production Security**: Layered rate limiting and ephemeral IP handling with zero PII storage.
+- **Shared Infrastructure**: All ecosystem apps run on one Hetzner Cloud VPS with Docker Compose, Caddy with automatic TLS, isolated per-app PostgreSQL 17 databases, automated daily Backblaze B2 backups, and GitHub Actions CI/CD via SSH.
 
 **Stack:** Next.js 16, React 19, TypeScript, Tailwind CSS v4, Zustand, PostgreSQL, Zod, Docker
 
@@ -33,14 +36,17 @@ Sole architect and developer of the foundational identity and API platform conne
 
 ---
 
-### [RPS League](https://github.com/AlexDegerman/rps-league-app): real-time live-service platform
+### Applications running on the Network
 
-Sole developer and maintainer of a production Rock Paper Scissors prediction platform, the first and most mature application in the Arkalon ecosystem. Players predict high-frequency matches using virtual points; I built the core experience end to end and run the system continuously in production, monitoring it, fixing issues, and continuing to develop future content and improvements.
+Each app delegates identity to Arkalon Network and presents a different technical challenge.
 
-- Real-time SSE event pipeline, 5-second match cycle, 17,000+ automated matches daily, 3,000,000+ total matches processed
-- Native BigInt economy for precise values at vigintillion scale
-- Complex real-time state orchestration across matches, events, and persistent sessions with server-authoritative processing
-- Production reliability: Sentry monitoring, structured logging, automated database cleanup
+#### [RPS League](https://github.com/AlexDegerman/rps-league-app): real-time live-service platform
+
+The first and most mature application in the ecosystem: a Rock Paper Scissors prediction platform with virtual points, in continuous production since launch.
+
+- Real-time SSE event pipeline with a 5-second match cycle, 17,000+ automated matches daily, and 3,000,000+ processed in total
+- Native BigInt economy for precise values at vigintillion scale, with server-authoritative processing across matches, events, and persistent sessions
+- Production reliability: Sentry monitoring, structured logging, and automated database cleanup
 
 **Stack:** React (Next.js), TypeScript, Node.js (Express), PostgreSQL (Supabase), SSE, Vitest
 
@@ -50,14 +56,13 @@ Sole developer and maintainer of a production Rock Paper Scissors prediction pla
 
 ---
 
-### [Arkalon Daily](https://github.com/AlexDegerman/arkalon-daily): daily puzzle platform
+#### [Arkalon Daily](https://github.com/AlexDegerman/arkalon-daily): daily puzzle platform
 
-Sole developer and maintainer of a browser-based daily puzzle platform with five cognitive categories targeting distinct skills: working memory, rapid reflex, pattern reasoning, timing accuracy, and spatial deduction. Every player who opens a category on the same day receives the identical seeded challenge. One attempt per category per day.
+A browser-based puzzle platform with five cognitive categories: working memory, rapid reflex, pattern reasoning, timing accuracy, and spatial deduction. Every player gets the identical seeded challenge each day, with one attempt per category.
 
-- HMAC-SHA256 seeded deterministic puzzle engine generating identical challenges for all players, with per-family validation and automatic retry logic
-- Server-authoritative scoring across five categories with streak recomputation, multi-tier leaderboards, and rarity-based progression
-- PWA with Web Audio polyphony engine, browser-native TTS voice system, and client-side share card generation
-- Ultra-compact viewport resilience (320px) with adaptive wide-screen layout scaling to 1152px+
+- HMAC-SHA256 seeded deterministic engine generating identical, validated puzzles for all players
+- Server-authoritative scoring with streak recomputation, multi-tier leaderboards, and rarity-based progression
+- PWA with Web Audio polyphony, browser-native TTS, client-side share cards, and layouts from 320px to 1152px+
 
 **Stack:** Next.js 16, React 19, TypeScript, Tailwind CSS v4, Zustand, PostgreSQL, Zod, Docker
 
@@ -67,31 +72,30 @@ Sole developer and maintainer of a browser-based daily puzzle platform with five
 
 ---
 
-### [MovieCritic](https://github.com/AlexDegerman/MovieCritic): full-stack movie platform (capstone)
+#### [Arkalon Laboratories](https://github.com/AlexDegerman/arkalon-labs): sci-fi incremental management game
 
-Capstone project: a movie discovery platform with 12,000+ titles, authentication, and multilingual support, built and deployed end to end in 3 months.
+A sci-fi incremental game where players build and optimize a research facility through active upgrades, research progression, nested prestige systems, and increasingly powerful automation, scaling Research Points toward an endless 10^1000 ceiling.
 
-- JWT authentication, bcrypt hashing, Google reCAPTCHA v3
-- Infinite scroll with preemptive loading, no pagination buttons
-- Production database migrations across three cloud providers
+- Cached-PPS BigInt engine on a 100ms tick with log-space bulk pricing for purchases of up to 10,000,000 units
+- 20 equipment tiers, 44 research nodes, 3 nested prestige layers, and 24 challenges with lossless run snapshotting
+- 12 automation systems, milestone-based offline progression of up to 24 hours, and synchronized local/cloud saves with multi-tab protection
 
-**Stack:** React, Node.js (Express), MySQL (Sequelize), Docker
+**Stack:** Next.js 16, React 19, TypeScript, Tailwind CSS v4, Zustand, PostgreSQL, Docker
 
-[Live demo](https://moviecriticfi.onrender.com) (auto-login enabled) | [Repo](https://github.com/AlexDegerman/MovieCritic)
+[labs.rpsleague.fi](https://labs.rpsleague.fi/) | [Repository](https://github.com/AlexDegerman/arkalon-labs)
+
+![Arkalon Labs preview](./assets/labs-showcase.gif)
 
 ---
 
 ## Other Projects
 
+Standalone projects, separate from the Arkalon ecosystem.
+
+- **[MovieCritic](https://github.com/AlexDegerman/MovieCritic)**: full-stack movie platform from my vocational capstone, 12,000+ titles, JWT authentication, bilingual UI. React, Node.js, MySQL. Source only, demo no longer hosted.
 - **[E-commerce SPA](https://github.com/AlexDegerman/e-commerce-app-next)**: product catalog, filtering, cart. React, TypeScript, Zustand. [Demo](https://e-commerce-app-next-red.vercel.app)
 - **[Weather App](https://github.com/AlexDegerman/weather-app-next)**: OAuth2 and forecast API. React, TypeScript, Redux Toolkit. [Demo](https://weather-app-next-rosy.vercel.app)
 - **[Todo App](https://github.com/AlexDegerman/to-do-app-ts)**: task manager with filtering and sorting. React, TypeScript, Redux Toolkit. [Demo](https://alexdegerman.github.io/to-do-app-ts)
-
----
-
-## Shared Infrastructure
-
-All ecosystem applications run on a single Hetzner Cloud VPS with Docker Compose, Caddy reverse proxy with automatic TLS, PostgreSQL 17, automated daily backups to Backblaze B2, and GitHub Actions CI/CD via SSH.
 
 ---
 
@@ -101,7 +105,7 @@ All ecosystem applications run on a single Hetzner Cloud VPS with Docker Compose
 
 **Backend:** Node.js, Express, REST APIs, PostgreSQL, MySQL, Sequelize, SSO, Cross-App Auth
 
-**AI:** Gemini API, RAG retrieval, multi-model fallback, context grounding
+**AI:** Gemini API, RAG retrieval, multi-model fallback, context grounding, AI-assisted development
 
 **DevOps:** Git, GitHub Actions, Docker, Caddy, Hetzner VPS, Sentry
 
