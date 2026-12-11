@@ -1,9 +1,9 @@
 ### Hi, I'm Alex Degerman
 
 **Junior Full-Stack Developer. React, Next.js, TypeScript, Node.js, PostgreSQL**
-Helsinki-based full-stack developer. I am the sole creator and architect of the **Arkalon ecosystem**, a multi-app platform where every application connects through a custom identity API, with four live production services running on self-managed infrastructure. I work AI-first: I design each system and direct LLMs that generate the code, then audit, test, deploy, and operate the result myself. The code is LLM generated.
+Helsinki-based full-stack developer. I am the sole creator and architect of the **Arkalon ecosystem**, a multi-app platform where every application connects through a custom identity API, with five live production services running on self-managed infrastructure. I work AI-first: I design each system and direct LLMs that generate the code, then audit, test, deploy, and operate the result myself. The code is LLM generated.
 
-**Live now:** [Arkalon Network](https://network.rpsleague.fi) (identity hub and API), [RPS League](https://rpsleague.fi) (real-time prediction platform, 17,000+ matches daily), [Arkalon Daily](https://daily.rpsleague.fi) (daily puzzle platform, five categories), and [Arkalon Laboratories](https://labs.rpsleague.fi) (sci-fi idle simulator).
+**Live now:** [Arkalon Network](https://network.rpsleague.fi) (identity hub and API), [RPS League](https://rpsleague.fi) (real-time prediction platform, 17,000+ matches daily), [Arkalon Daily](https://daily.rpsleague.fi) (daily puzzle platform, five categories), [Arkalon Laboratories](https://labs.rpsleague.fi) (sci-fi idle simulator), and [Arkalon Nexus](https://nexus.rpsleague.fi) (public ecosystem stats dashboard).
 
 **Currently building:** new applications in the ecosystem. RPS League, Arkalon Daily, and Arkalon Laboratories remain live in production, with future fixes, improvements, and features planned for later releases.
 
@@ -44,11 +44,11 @@ Each app delegates identity to Arkalon Network and presents a different technica
 
 The first and most mature application in the ecosystem: a Rock Paper Scissors prediction platform with virtual points, in continuous production since launch.
 
-- Real-time SSE event pipeline with a 5-second match cycle, 17,000+ automated matches daily, and 3,000,000+ processed in total
+- Real-time SSE event pipeline with a 5-second match cycle, 17,000+ automated matches daily, and 4,000,000+ processed in total
 - Native BigInt economy for precise values at vigintillion scale, with server-authoritative processing across matches, events, and persistent sessions
 - Production reliability: Sentry monitoring, structured logging, and automated database cleanup
 
-**Stack:** React (Next.js), TypeScript, Node.js (Express), PostgreSQL (Supabase), SSE, Vitest
+**Stack:** React (Next.js), TypeScript, Node.js (Express), PostgreSQL, SSE, Vitest
 
 [rpsleague.fi](https://rpsleague.fi) | [Repo](https://github.com/AlexDegerman/rps-league-app)
 
@@ -85,6 +85,22 @@ A sci-fi incremental game where players build and optimize a research facility t
 [labs.rpsleague.fi](https://labs.rpsleague.fi/) | [Repository](https://github.com/AlexDegerman/arkalon-labs)
 
 ![Arkalon Labs preview](./assets/labs-showcase.gif)
+
+---
+
+### [Arkalon Nexus](https://github.com/AlexDegerman/arkalon-nexus): public ecosystem stats dashboard
+
+An anonymous, read-only dashboard showing what the whole community has done across every live Arkalon application: players, hours played, per-app totals, trends and milestones.
+
+- Versioned, zod-validated stats contract pulled from every app every 5 minutes over the private Docker network, with online, degraded and offline status and last-good-data fallback
+- Hourly and daily snapshots driving 30-day trends, an hourly pulse feed and permanent milestones, with exact BigInt totals to 10^1000
+- Privacy by aggregation: no per-player data leaves the apps, small groups are masked so they cannot be recovered by subtraction, and there are no leaderboards
+
+**Stack:** Next.js 16, React 19, TypeScript, Tailwind CSS v4, PostgreSQL, Zod, Docker
+
+[nexus.rpsleague.fi](https://nexus.rpsleague.fi) | [Repo](https://github.com/AlexDegerman/arkalon-nexus)
+
+![Arkalon Nexus preview](./assets/nexus-showcase.gif)
 
 ---
 
