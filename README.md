@@ -46,7 +46,7 @@ The first and most mature application in the ecosystem: a Rock Paper Scissors pr
 
 - Real-time SSE event pipeline with a 5-second match cycle, 17,000+ automated matches daily, and 4,000,000+ processed in total
 - Native BigInt economy for precise values at vigintillion scale, with server-authoritative processing across matches, events, and persistent sessions
-- Production reliability: Sentry monitoring, structured logging, and automated database cleanup
+- Production reliability: self-hosted error tracking with Arkalon Sentinel, structured logging, and automated database cleanup
 
 **Stack:** React (Next.js), TypeScript, Node.js (Express), PostgreSQL, SSE, Vitest
 
@@ -104,6 +104,22 @@ An anonymous, read-only dashboard showing what the whole community has done acro
 
 ---
 
+### [Arkalon Sentinel](https://github.com/AlexDegerman/arkalon-sentinel): private self-hosted error tracker
+
+The ecosystem's own error tracker, replacing Sentry. Every app forwards its server errors to an internal endpoint, a host watcher reports crashed, unhealthy and out-of-memory containers, and failed backups and cron jobs report themselves.
+
+- Deterministic fingerprinting groups repeats into one issue, and Discord alerts are claimed atomically in SQL on an escalating 1h, 4h, 12h, 24h cooldown
+- Secrets, IPs, tokens and connection strings are scrubbed before anything is stored, shown or sent
+- Fail-silent capture kit in every app, and a private server-rendered admin UI to resolve and ignore issues
+
+**Stack:** Next.js 16, React 19, TypeScript, Tailwind CSS v4, PostgreSQL, Zod, Docker
+
+Private tool, no public page | [Repo](https://github.com/AlexDegerman/arkalon-sentinel)
+
+![Arkalon Sentinel preview](./assets/sentinel-showcase.gif)
+
+---
+
 ## Other Projects
 
 Standalone projects, separate from the Arkalon ecosystem.
@@ -123,7 +139,7 @@ Standalone projects, separate from the Arkalon ecosystem.
 
 **AI:** Gemini API, RAG retrieval, multi-model fallback, context grounding, AI-assisted development
 
-**DevOps:** Git, GitHub Actions, Docker, Caddy, Hetzner VPS, Sentry
+**DevOps:** Git, GitHub Actions, Docker, Caddy, Hetzner VPS, self-hosted error tracking
 
 **Testing:** Vitest, Jest, React Testing Library
 
