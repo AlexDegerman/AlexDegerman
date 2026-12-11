@@ -52,7 +52,7 @@ The first and most mature application in the ecosystem: a Rock Paper Scissors pr
 
 [rpsleague.fi](https://rpsleague.fi) | [Repo](https://github.com/AlexDegerman/rps-league-app)
 
-![RPS League preview](./assets/rpsleaguehalfanniv.gif)
+![RPS League preview](./assets/rps-showcase.gif)
 
 ---
 
@@ -68,7 +68,7 @@ A browser-based puzzle platform with five cognitive categories: working memory, 
 
 [daily.rpsleague.fi](https://daily.rpsleague.fi) | [Repo](https://github.com/AlexDegerman/arkalon-daily)
 
-![Arkalon Daily preview](./assets/arkalon-daily-showcase.gif)
+![Arkalon Daily preview](./assets/daily-showcase.gif)
 
 ---
 
